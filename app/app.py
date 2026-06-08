@@ -9,9 +9,9 @@ st.set_page_config(page_title="Prédiction du Risque de Diabète", page_icon="�
 # Chargement du modèle et du scaler
 @st.cache_resource
 def load_assets():
-    with open('model.pkl', 'rb') as f:
+    with open('models/model.pkl', 'rb') as f:
         model = pickle.load(f)
-    with open('scaler.pkl', 'rb') as f:
+    with open('models/scaler.pkl', 'rb') as f:
         scaler = pickle.load(f)
     return model, scaler
 

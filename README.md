@@ -4,11 +4,12 @@ Ce projet consiste à concevoir, entraîner et déployer un modèle d'Intelligen
 
 ## 📁 Structure du Projet
 
-- `dataset-diabete.csv` : Le jeu de données brut contenant les historiques médicaux des patients.
-- `train.py` : Script principal pour l'EDA, le prétraitement des données, le clustering K-Means, et l'entraînement/évaluation des modèles de classification (Random Forest, SVM, Regression Logistique, etc.).
-- `app.py` : L'application Streamlit permettant aux utilisateurs d'évaluer leur propre risque en temps réel.
-- `model.pkl` : Le modèle de classification final sauvegardé (généré par `train.py`).
-- `scaler.pkl` : L'objet StandardScaler utilisé pour normaliser les données (généré par `train.py`).
+- `data/dataset-diabete.csv` : Le jeu de données brut contenant les historiques médicaux des patients.
+- `src/` : Modules métier (preprocessing, clustering, classification).
+- `train.py` : Script principal pour l'entraînement (utilise les modules de `src/`).
+- `app/app.py` : L'application Streamlit permettant aux utilisateurs d'évaluer leur propre risque en temps réel.
+- `models/model.pkl` : Le modèle de classification final sauvegardé.
+- `models/scaler.pkl` : L'objet StandardScaler utilisé pour normaliser les données.
 - `pyproject.toml` : Fichier de configuration des dépendances du projet géré par `uv`.
 - `.gitignore` : Règles d'exclusion pour Git.
 
@@ -45,7 +46,7 @@ Cela générera de nouveaux fichiers `model.pkl` et `scaler.pkl` dans le répert
 ### 2. Lancer l'Application Streamlit
 Pour démarrer l'application interactive et tester des prédictions en temps réel, lancez :
 ```bash
-uv run streamlit run app.py --server.port 8502
+uv run streamlit run app/app.py --server.port 8502
 ```
 L'application s'ouvrira automatiquement dans votre navigateur par défaut sur le port spécifié (ici http://localhost:8502). Vous pourrez y saisir des informations médicales telles que le taux de glucose, l'IMC ou l'âge, et obtenir la probabilité associée au risque de diabète.
 
